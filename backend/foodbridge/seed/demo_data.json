@@ -1,0 +1,444 @@
+{
+  "_comment": "Demonstration data. Times are relative to the moment of seeding: [days, \"HH:MM\"] (local time, days <= -1) or {\"hours_ago\": n}. Dates are days relative to the seeding day. The seeder replays every step through the real business rules.",
+  "administrator": {
+    "id": "ADM-DEMO0001",
+    "name": "Sana Iqbal",
+    "email": "admin@foodbridge.demo",
+    "password": "Admin@1234",
+    "phone": "+92 42 0000 0100",
+    "city": "Lahore",
+    "joined": [-60, "09:00"]
+  },
+  "demo_password": "Demo@1234",
+  "donors": [
+    {
+      "key": "shalimar",
+      "id": "DNR-DEMO0001",
+      "name": "Shalimar Banquet Hall",
+      "email": "donor@foodbridge.demo",
+      "donor_type": "caterer",
+      "phone": "+92 42 0000 1001",
+      "city": "Lahore",
+      "address": "Main Boulevard, Gulberg III",
+      "joined": [-56, "11:20"]
+    },
+    {
+      "key": "freshbasket",
+      "id": "DNR-DEMO0002",
+      "name": "Fresh Basket Grocers",
+      "email": "freshbasket@foodbridge.demo",
+      "donor_type": "grocery",
+      "phone": "+92 42 0000 1002",
+      "city": "Lahore",
+      "address": "Block H, Model Town",
+      "joined": [-50, "15:45"]
+    },
+    {
+      "key": "alnoor",
+      "id": "DNR-DEMO0003",
+      "name": "Al-Noor Bakers",
+      "email": "alnoor@foodbridge.demo",
+      "donor_type": "bakery",
+      "phone": "+92 51 0000 1003",
+      "city": "Islamabad",
+      "address": "Jinnah Avenue, Blue Area",
+      "joined": [-47, "08:30"]
+    },
+    {
+      "key": "spiceroute",
+      "id": "DNR-DEMO0004",
+      "name": "Spice Route Restaurant",
+      "email": "spiceroute@foodbridge.demo",
+      "donor_type": "restaurant",
+      "phone": "+92 42 0000 1004",
+      "city": "Lahore",
+      "address": "MM Alam Road, Gulberg II",
+      "joined": [-30, "19:10"]
+    },
+    {
+      "key": "hamza",
+      "id": "DNR-DEMO0005",
+      "name": "Hamza Tariq",
+      "email": "hamza@foodbridge.demo",
+      "donor_type": "individual",
+      "phone": "+92 21 0000 1005",
+      "city": "Karachi",
+      "address": "Block 5, Clifton",
+      "joined": [-26, "12:00"]
+    }
+  ],
+  "charities": [
+    {
+      "key": "roshni",
+      "id": "CHR-DEMO0001",
+      "name": "Roshni Community Kitchen",
+      "email": "charity@foodbridge.demo",
+      "registration_number": "PK-LHR-2019-114",
+      "phone": "+92 42 0000 2001",
+      "city": "Lahore",
+      "address": "Bilal Gunj, Ravi Road",
+      "joined": [-55, "13:00"]
+    },
+    {
+      "key": "umeed",
+      "id": "CHR-DEMO0002",
+      "name": "Umeed Children's Home",
+      "email": "umeed@foodbridge.demo",
+      "registration_number": "PK-LHR-2015-087",
+      "phone": "+92 42 0000 2002",
+      "city": "Lahore",
+      "address": "Township, Sector B2",
+      "joined": [-52, "10:30"]
+    },
+    {
+      "key": "saathi",
+      "id": "CHR-DEMO0003",
+      "name": "Saathi Women's Shelter",
+      "email": "saathi@foodbridge.demo",
+      "registration_number": "PK-ISB-2017-042",
+      "phone": "+92 51 0000 2003",
+      "city": "Islamabad",
+      "address": "Sector G-9/2",
+      "joined": [-45, "09:15"]
+    },
+    {
+      "key": "hope",
+      "id": "CHR-DEMO0004",
+      "name": "Hope Night Shelter",
+      "email": "hope@foodbridge.demo",
+      "registration_number": "PK-KHI-2020-019",
+      "phone": "+92 21 0000 2004",
+      "city": "Karachi",
+      "address": "Korangi Industrial Area",
+      "joined": [-25, "16:40"]
+    }
+  ],
+  "donations": [
+    {
+      "key": "bananas",
+      "donor": "freshbasket",
+      "food_name": "Bananas",
+      "category": "fresh_produce",
+      "unit": "kg",
+      "quantity": 25,
+      "listed": [-42, "09:30"],
+      "donation_date": -42,
+      "expiry_date": -38,
+      "description": "Ripe bananas, slightly spotted skins, ideal for same-week use.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": [
+        {"charity": "roshni", "quantity": 15, "at": [-42, "11:00"], "note": "Breakfast fruit for our daily kitchen.", "approve": [-42, "12:30"], "complete": [-41, "10:00"]},
+        {"charity": "umeed", "quantity": 10, "at": [-42, "11:40"], "note": "Snacks for the children's evening study hour.", "approve": [-42, "12:35"], "complete": [-41, "11:30"]}
+      ]
+    },
+    {
+      "key": "curry",
+      "donor": "shalimar",
+      "food_name": "Mixed Vegetable Curry",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 60,
+      "listed": [-35, "21:30"],
+      "donation_date": -35,
+      "expiry_date": -34,
+      "description": "Surplus from a corporate dinner. Packed in sealed food-grade containers and refrigerated.",
+      "pickup_address": "Shalimar Banquet Hall, Main Boulevard, Gulberg III, Lahore (service entrance)",
+      "requests": [
+        {"charity": "roshni", "quantity": 30, "at": [-35, "22:00"], "note": "Lunch service tomorrow.", "approve": [-34, "08:30"], "complete": [-34, "11:00"]},
+        {"charity": "umeed", "quantity": 30, "at": [-35, "22:20"], "note": "Lunch for the children and staff.", "approve": [-34, "08:35"], "complete": [-34, "12:15"]}
+      ]
+    },
+    {
+      "key": "fruitcake",
+      "donor": "alnoor",
+      "food_name": "Fruit Cake Slices",
+      "category": "bakery",
+      "unit": "items",
+      "quantity": 40,
+      "listed": [-28, "18:00"],
+      "donation_date": -28,
+      "expiry_date": -25,
+      "description": "Individually wrapped fruit cake slices from the day's display stock.",
+      "pickup_address": "Al-Noor Bakers, Jinnah Avenue, Blue Area, Islamabad",
+      "requests": [
+        {"charity": "saathi", "quantity": 25, "at": [-27, "10:00"], "note": "Tea-time treat for residents.", "approve": [-27, "13:00"], "complete": [-26, "11:00"]}
+      ]
+    },
+    {
+      "key": "oil",
+      "donor": "hamza",
+      "food_name": "Cooking Oil (1 L bottles)",
+      "category": "packaged_food",
+      "unit": "litres",
+      "quantity": 12,
+      "listed": [-24, "14:00"],
+      "donation_date": -24,
+      "expiry_date": 200,
+      "description": "Sealed bottles from a bulk purchase we no longer need.",
+      "pickup_address": "Block 5, Clifton, Karachi",
+      "requests": [
+        {"charity": "hope", "quantity": 12, "at": [-24, "17:30"], "note": "For our shelter kitchen.", "approve": [-23, "10:00"], "complete": [-22, "16:00"]}
+      ]
+    },
+    {
+      "key": "chickpeas",
+      "donor": "hamza",
+      "food_name": "Canned Chickpeas",
+      "category": "packaged_food",
+      "unit": "items",
+      "quantity": 36,
+      "listed": [-20, "10:00"],
+      "donation_date": -20,
+      "expiry_date": 100,
+      "description": "400 g tins, two cartons, best before next year.",
+      "pickup_address": "Block 5, Clifton, Karachi",
+      "requests": [
+        {"charity": "hope", "quantity": 36, "at": [-19, "09:00"], "note": "Store cupboard stock for winter.", "approve": [-19, "12:00"], "complete": [-18, "15:00"]}
+      ]
+    },
+    {
+      "key": "karahi",
+      "donor": "shalimar",
+      "food_name": "Chicken Karahi",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 25,
+      "listed": [-14, "13:00"],
+      "donation_date": -14,
+      "expiry_date": -13,
+      "description": "Freshly prepared karahi with naan, packed in single portions.",
+      "pickup_address": "Shalimar Banquet Hall, Main Boulevard, Gulberg III, Lahore (service entrance)",
+      "requests": [
+        {"charity": "umeed", "quantity": 20, "at": [-14, "14:00"], "note": "Dinner for the older children's hostel.", "approve": [-14, "16:00"], "complete": [-14, "20:00"]},
+        {"charity": "roshni", "quantity": 10, "at": [-14, "14:30"], "note": "Evening meals for walk-in guests."}
+      ]
+    },
+    {
+      "key": "chicken",
+      "donor": "freshbasket",
+      "food_name": "Frozen Chicken Breast",
+      "category": "meat_fish",
+      "unit": "kg",
+      "quantity": 20,
+      "listed": [-12, "10:00"],
+      "donation_date": -12,
+      "expiry_date": -6,
+      "description": "Frozen at -18 °C, vacuum-packed in 1 kg packs. Must stay frozen in transit.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": [
+        {"charity": "roshni", "quantity": 8, "at": [-12, "11:00"], "note": "We have a chest freezer on site.", "approve": [-12, "13:00"], "complete": [-11, "10:00"]},
+        {"charity": "umeed", "quantity": 5, "at": [-12, "12:00"], "note": "For weekend meals.", "reject": {"at": [-12, "13:10"], "reason": "Please confirm freezer storage at your site before requesting frozen meat."}}
+      ]
+    },
+    {
+      "key": "biryani",
+      "donor": "shalimar",
+      "food_name": "Chicken Biryani",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 50,
+      "listed": [-9, "14:00"],
+      "donation_date": -9,
+      "expiry_date": -8,
+      "description": "Leftover from a wedding reception, kept hot until packing.",
+      "pickup_address": "Shalimar Banquet Hall, Main Boulevard, Gulberg III, Lahore (service entrance)",
+      "requests": [
+        {"charity": "roshni", "quantity": 20, "at": [-9, "15:00"], "note": "Dinner for our community kitchen.", "approve": [-9, "16:00"], "complete": [-9, "20:30"]},
+        {"charity": "umeed", "quantity": 30, "at": [-9, "15:30"], "note": "Dinner for 30 children.", "approve": [-9, "16:10"], "complete": [-8, "10:00"]}
+      ]
+    },
+    {
+      "key": "bread",
+      "donor": "alnoor",
+      "food_name": "Bread Loaves",
+      "category": "bakery",
+      "unit": "items",
+      "quantity": 60,
+      "listed": [-6, "07:30"],
+      "donation_date": -6,
+      "expiry_date": -4,
+      "description": "Sliced white and whole-wheat loaves baked this morning.",
+      "pickup_address": "Al-Noor Bakers, Jinnah Avenue, Blue Area, Islamabad",
+      "requests": [
+        {"charity": "saathi", "quantity": 20, "at": [-6, "09:00"], "note": "Breakfast for this week.", "approve": [-6, "11:00"], "complete": [-5, "10:00"]},
+        {"charity": "saathi", "quantity": 30, "at": [-5, "12:00"], "note": "A second batch for our new residents, if still available."}
+      ]
+    },
+    {
+      "key": "lentils",
+      "donor": "hamza",
+      "food_name": "Red Lentils (Masoor Daal)",
+      "category": "grains_pulses",
+      "unit": "kg",
+      "quantity": 30,
+      "listed": [-4, "11:00"],
+      "donation_date": -4,
+      "expiry_date": 90,
+      "description": "Sealed 5 kg sacks.",
+      "pickup_address": "Block 5, Clifton, Karachi",
+      "requests": [
+        {"charity": "hope", "quantity": 12, "at": [-3, "10:00"], "note": "Daal for two weeks of dinners.", "approve": [-3, "15:00"]},
+        {"charity": "hope", "quantity": 8, "at": {"hours_ago": 6}, "note": "Extra stock for the winter rush, if possible."}
+      ]
+    },
+    {
+      "key": "rice",
+      "donor": "hamza",
+      "food_name": "Basmati Rice",
+      "category": "grains_pulses",
+      "unit": "kg",
+      "quantity": 25,
+      "listed": [-3, "18:00"],
+      "donation_date": -3,
+      "expiry_date": 60,
+      "description": "Five 5 kg bags of premium basmati, unopened.",
+      "pickup_address": "Block 5, Clifton, Karachi",
+      "requests": [
+        {"charity": "hope", "quantity": 10, "at": [-2, "09:00"], "note": "Can collect on Friday.", "reject": {"at": [-2, "11:00"], "reason": "The donor is only available for pickup on weekdays before 5 pm. Please request again with a weekday pickup time."}}
+      ]
+    },
+    {
+      "key": "kheer",
+      "donor": "spiceroute",
+      "food_name": "Kheer (Rice Pudding)",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 30,
+      "listed": [-3, "21:00"],
+      "donation_date": -3,
+      "expiry_date": -2,
+      "description": "Dessert portions in sealed cups, refrigerated.",
+      "pickup_address": "Spice Route Restaurant, MM Alam Road, Gulberg II, Lahore",
+      "requests": [
+        {"charity": "umeed", "quantity": 10, "at": [-2, "10:00"], "note": "A treat for the children's birthday celebration.", "approve": [-2, "12:00"], "complete": [-2, "18:00"]}
+      ]
+    },
+    {
+      "key": "apples",
+      "donor": "freshbasket",
+      "food_name": "Apples (Kala Kulu)",
+      "category": "fresh_produce",
+      "unit": "kg",
+      "quantity": 40,
+      "listed": [-2, "10:00"],
+      "donation_date": -2,
+      "expiry_date": 4,
+      "description": "Crisp apples from a bulk delivery, a few cosmetic marks.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": [
+        {"charity": "umeed", "quantity": 15, "at": [-2, "12:00"], "note": "Fruit for school lunch boxes.", "approve": [-1, "09:30"], "complete": [-1, "16:00"]},
+        {"charity": "roshni", "quantity": 10, "at": [-1, "11:00"], "note": "Fresh fruit for our elderly visitors."}
+      ]
+    },
+    {
+      "key": "yogurt",
+      "donor": "freshbasket",
+      "food_name": "Plain Yogurt Tubs",
+      "category": "dairy_eggs",
+      "unit": "items",
+      "quantity": 18,
+      "listed": [-2, "09:00"],
+      "donation_date": -2,
+      "expiry_date": 2,
+      "description": "500 g tubs, unopened.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": [
+        {"charity": "umeed", "quantity": 10, "at": [-2, "13:00"], "note": "For breakfast raita."}
+      ],
+      "expire": {"at": [-1, "18:00"], "reason": "Cold storage failed overnight, so the stock was discarded for safety."}
+    },
+    {
+      "key": "daal",
+      "donor": "spiceroute",
+      "food_name": "Daal Chawal",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 40,
+      "listed": [-1, "12:00"],
+      "donation_date": -1,
+      "expiry_date": 1,
+      "description": "Lentils with steamed rice, packed in single-portion boxes.",
+      "pickup_address": "Spice Route Restaurant, MM Alam Road, Gulberg II, Lahore",
+      "requests": [
+        {"charity": "roshni", "quantity": 25, "at": [-1, "12:40"], "note": "Lunch for tomorrow's visitors.", "approve": [-1, "14:00"]},
+        {"charity": "umeed", "quantity": 15, "at": [-1, "13:15"], "note": "Dinner tonight.", "approve": [-1, "14:05"], "complete": [-1, "19:00"]}
+      ]
+    },
+    {
+      "key": "milk",
+      "donor": "freshbasket",
+      "food_name": "Fresh Milk (1 L packs)",
+      "category": "dairy_eggs",
+      "unit": "litres",
+      "quantity": 24,
+      "listed": [-1, "08:30"],
+      "donation_date": -1,
+      "expiry_date": 0,
+      "description": "Pasteurised milk, best used today. Keep refrigerated.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": [
+        {"charity": "roshni", "quantity": 12, "at": [-1, "10:00"], "note": "Morning tea and porridge for guests."}
+      ]
+    },
+    {
+      "key": "pulao",
+      "donor": "shalimar",
+      "food_name": "Vegetable Pulao",
+      "category": "prepared_meals",
+      "unit": "meals",
+      "quantity": 30,
+      "listed": [-1, "13:30"],
+      "donation_date": -1,
+      "expiry_date": 1,
+      "description": "Freshly cooked from a reception, packed in sealed single-portion trays and refrigerated.",
+      "pickup_address": "Shalimar Banquet Hall, Main Boulevard, Gulberg III, Lahore (service entrance)",
+      "requests": [
+        {"charity": "roshni", "quantity": 10, "at": [-1, "15:10"], "note": "Evening meals for our community kitchen.", "approve": [-1, "17:00"]},
+        {"charity": "umeed", "quantity": 15, "at": [-1, "16:20"], "note": "Dinner for 15 children.", "approve": [-1, "17:05"]},
+        {"charity": "saathi", "quantity": 5, "at": {"hours_ago": 2}, "note": "For residents arriving tonight."}
+      ]
+    },
+    {
+      "key": "juice",
+      "donor": "freshbasket",
+      "food_name": "Mango Juice (250 ml)",
+      "category": "beverages",
+      "unit": "items",
+      "quantity": 48,
+      "listed": [-1, "17:00"],
+      "donation_date": -1,
+      "expiry_date": 20,
+      "description": "Two cartons of tetra packs, near the end of their display period.",
+      "pickup_address": "Fresh Basket Grocers, Block H, Model Town, Lahore",
+      "requests": []
+    },
+    {
+      "key": "samosas",
+      "donor": "shalimar",
+      "food_name": "Vegetable Samosas",
+      "category": "prepared_meals",
+      "unit": "items",
+      "quantity": 80,
+      "listed": {"hours_ago": 3},
+      "donation_date": 0,
+      "expiry_date": 0,
+      "description": "Freshly fried this afternoon; best eaten today.",
+      "pickup_address": "Shalimar Banquet Hall, Main Boulevard, Gulberg III, Lahore (service entrance)",
+      "requests": []
+    },
+    {
+      "key": "naan",
+      "donor": "alnoor",
+      "food_name": "Whole Wheat Naan",
+      "category": "bakery",
+      "unit": "items",
+      "quantity": 120,
+      "listed": {"hours_ago": 5},
+      "donation_date": 0,
+      "expiry_date": 1,
+      "description": "Packed in bundles of ten, baked today.",
+      "pickup_address": "Al-Noor Bakers, Jinnah Avenue, Blue Area, Islamabad",
+      "requests": []
+    }
+  ]
+}

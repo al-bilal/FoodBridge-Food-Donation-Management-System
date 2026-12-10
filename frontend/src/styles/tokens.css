@@ -1,0 +1,66 @@
+:root {
+  /* Surfaces and text */
+  --canvas: #f7f4ee;
+  --surface: #ffffff;
+  --surface-sunken: #f1ede5;
+  --border: #e4ded3;
+  --border-strong: #cfc7b8;
+  --ink: #1b2420;
+  --ink-muted: #566059;
+  --ink-faint: #737d76;
+
+  /* Brand */
+  --brand-900: #123528;
+  --brand-700: #1f5540;
+  --brand-600: #276b51;
+  --brand-100: #e3efe7;
+  --brand-50: #f0f6f2;
+  --accent: #c2561f;
+  --accent-bright: #e06a2c;
+  --accent-100: #fbeadf;
+
+  /* Status (always paired with an icon and a label) */
+  --ok-fg: #17603f;
+  --ok-bg: #e3f1e8;
+  --warn-fg: #80540a;
+  --warn-bg: #faefd3;
+  --info-fg: #27508c;
+  --info-bg: #e5edf9;
+  --done-fg: #475159;
+  --done-bg: #e9ecef;
+  --bad-fg: #99301f;
+  --bad-bg: #fae5e1;
+
+  /* Chart series (validated for colour-vision deficiency on white) */
+  --series-1: #1f7a55;
+  --series-2: #4a6fd1;
+  --series-3: #d9661f;
+
+  /* Type */
+  --font-ui: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  /* Spacing (4px scale) */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgb(27 36 32 / 0.06);
+  --shadow-lg: 0 18px 48px rgb(18 53 40 / 0.18);
+  --sidebar-width: 15.5rem;
+  --content-max: 70rem;
+}
