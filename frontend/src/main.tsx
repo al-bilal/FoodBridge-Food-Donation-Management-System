@@ -1,6 +1,6 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/public-sans';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -15,7 +15,16 @@ import './styles/components.css';
 import './styles/layout.css';
 import './styles/pages.css';
 
-const queryClient = new QueryClient({
+// A session that expired mid-visit sends the user back to the sign-in page.
+function onError(error: unknown) {
+  if (error instanceof ApiError && error.status === 401) {
+    queryClient.setQueryData(['session'], { user: null });
+  }
+}
+
+const queryClient: QueryClient = new QueryClient({
+  queryCache: new QueryCache({ onError }),
+  mutationCache: new MutationCache({ onError }),
   defaultOptions: {
     queries: {
       staleTime: 15_000,
@@ -25,18 +34,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-// A session that expired mid-visit sends the user back to the sign-in page.
-queryClient.getQueryCache().config.onError = (error) => {
-  if (error instanceof ApiError && error.status === 401) {
-    queryClient.setQueryData(['session'], { user: null });
-  }
-};
-queryClient.getMutationCache().config.onError = (error) => {
-  if (error instanceof ApiError && error.status === 401) {
-    queryClient.setQueryData(['session'], { user: null });
-  }
-};
 
 const root = document.getElementById('root');
 if (!root) throw new Error('The page has no #root element.');
