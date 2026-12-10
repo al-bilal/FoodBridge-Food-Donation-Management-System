@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foodbridge"
+version = "1.0.0"
+description = "FoodBridge – Food Donation Management System (Object-Oriented Programming semester project)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn>=0.30",
+    "pyjwt>=2.9,<3",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "httpx2>=2.18",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+# Optional: an embedded PostgreSQL server used to run the Postgres storage tests locally.
+postgres-tests = ["pgserver>=0.1.4"]
+
+[project.scripts]
+foodbridge = "foodbridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["foodbridge*"]
+
+[tool.setuptools.package-data]
+foodbridge = ["seed/*.json"]
+
+# Vercel imports the ASGI app from backend/server.py (see docs/SETUP_GUIDE.md).
+[tool.vercel]
+entrypoint = "backend.server:app"
+
+# ---------------------------------------------------------------- tooling --
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-ra --strict-markers"
+markers = [
+    "postgres: needs a PostgreSQL server (embedded pgserver or TEST_DATABASE_URL)",
+]
+filterwarnings = ["error::DeprecationWarning:foodbridge.*"]
+
+[tool.coverage.run]
+source = ["backend/foodbridge"]
+omit = ["backend/foodbridge/showcase.py", "backend/foodbridge/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N", "C4", "PT", "RUF", "S"]
+ignore = [
+    "S101",    # assert is the idiomatic way to write pytest assertions
+    "RUF012",  # ClassVar annotations are used explicitly where they matter
+    "UP046",   # explicit TypeVar + Generic[T] is kept: it is what course material teaches
+    "UP047",   # (same, for generic functions)
+]
+allowed-confusables = ["–", "−"]  # en dash and minus sign are intentional in prose
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**" = ["S105", "S106", "S311"]  # test passwords and pseudo-random data are intentional
+"backend/foodbridge/seed/**" = ["S105", "S106"]  # documented demo credentials
+"backend/foodbridge/showcase.py" = ["S105", "S106", "T201"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["foodbridge"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "backend"
+packages = ["foodbridge"]
+strict = true
+warn_unreachable = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["pgserver", "pgserver.*"]
+ignore_missing_imports = true
