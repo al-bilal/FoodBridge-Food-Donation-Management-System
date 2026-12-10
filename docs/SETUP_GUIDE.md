@@ -9,7 +9,7 @@
 ## Local installation
 
 ```bash
-git clone https://github.com/al-bilal/FoodBridge-Food-Donation-Management-System.git
+git clone https://github.com/muhammadmilhan97/FoodBridge-Food-Donation-Management-System.git
 cd FoodBridge-Food-Donation-Management-System
 
 python -m venv .venv
