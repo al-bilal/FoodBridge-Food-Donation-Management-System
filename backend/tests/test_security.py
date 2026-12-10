@@ -65,7 +65,7 @@ class TestTokens:
     def test_tampered_tokens_are_refused(self, make: Factory) -> None:
         tokens = TokenService(SECRET)
         token = tokens.issue(make.donor())
-        header, payload, signature = token.split(".")
+        header, _, signature = token.split(".")
         forged = jwt.encode(
             {"sub": "ADM-1", "role": "administrator"}, "attacker-guess-" * 3, algorithm="HS256"
         )

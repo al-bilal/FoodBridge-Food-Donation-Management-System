@@ -97,10 +97,15 @@ class TestEveryBackend:
         uow = UnitOfWork(storage, clock)
         with uow.write() as manager:
             Factory(manager, hasher).donor(email="kept@example.com")
-        with pytest.raises(ValidationError), uow.write() as manager:
-            factory = Factory(manager, hasher)
-            factory.donor(email="lost@example.com")
-            factory.donation(quantity=-1)  # fails after the donor was added in memory
+
+        def add_then_fail() -> None:
+            with uow.write() as manager:
+                factory = Factory(manager, hasher)
+                factory.donor(email="lost@example.com")
+                factory.donation(quantity=-1)  # fails after the donor was added in memory
+
+        with pytest.raises(ValidationError):
+            add_then_fail()
         with uow.read() as manager:
             assert [user.email for user in manager.all_users] == ["kept@example.com"]
 

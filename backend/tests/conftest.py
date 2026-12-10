@@ -188,14 +188,6 @@ def client(container: ServiceContainer) -> Iterator[ApiClient]:
         yield test_client
 
 
-@pytest.fixture
-def api_admin(container: ServiceContainer) -> Administrator:
-    """An administrator created the secure way (not through the API)."""
-    return container.auth.create_administrator(
-        name="Site Admin", email="admin@example.com", password=PASSWORD
-    )
-
-
 # ------------------------------------------------------------- PostgreSQL --
 
 

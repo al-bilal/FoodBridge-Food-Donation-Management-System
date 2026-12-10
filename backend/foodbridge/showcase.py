@@ -209,7 +209,7 @@ def run() -> None:
     show("DonationStatus.PARTIALLY_REQUESTED.value", DonationStatus.PARTIALLY_REQUESTED.value)
     show("DonationStatus.PARTIALLY_REQUESTED.label", DonationStatus.PARTIALLY_REQUESTED.label)
     stored_value: str = "donor"  # e.g. read back from JSON
-    show("Role.DONOR == 'donor' (members are strings)", Role.DONOR == stored_value)
+    show("Role.DONOR == 'donor' (members are strings)", stored_value == Role.DONOR)
     show("isinstance(Role.DONOR, str)", isinstance(Role.DONOR, str))
 
     section("Object lifecycle and garbage collection")
