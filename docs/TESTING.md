@@ -24,7 +24,7 @@ npm run e2e
 
 | Suite | Result |
 | --- | --- |
-| Backend tests (pytest) | 334 passed, 96% line coverage |
+| Backend tests (pytest) | 343 passed, 96% line coverage |
 | Static checks (Ruff, mypy strict) | clean |
 | Web unit and component tests (Vitest) | 39 passed |
 | Browser tests (Playwright, Chromium) | 33 passed |
@@ -47,6 +47,7 @@ npm run e2e
 | `test_consistency.py` | Random sequences of operations never break the quantity rules |
 | `test_cli.py` | Command-line tools |
 | `test_config.py` | Environment settings and unsafe configurations |
+| `test_deployment.py` | Serving the built web app, security headers, administrator settings |
 
 The PostgreSQL tests use an embedded server from the `postgres-tests` extra, or
 the database in `TEST_DATABASE_URL`. They are skipped when neither is available.
@@ -70,4 +71,4 @@ written to `frontend/screenshots/`; a selection is kept in `docs/screenshots/`.
 ## Not covered
 
 Browsers other than Chromium, automated accessibility auditing, load testing, and
-a real Vercel deployment.
+a real deployment on Render or Vercel.

@@ -13,7 +13,11 @@ from datetime import timedelta
 
 from foodbridge.config import Settings
 from foodbridge.domain.clock import Clock, SystemClock
-from foodbridge.domain.exceptions import PermissionDeniedError
+from foodbridge.domain.exceptions import (
+    ConfigurationError,
+    PermissionDeniedError,
+    ValidationError,
+)
 from foodbridge.security.passwords import PasswordHasher
 from foodbridge.security.throttle import LoginThrottle
 from foodbridge.security.tokens import TokenService
@@ -100,8 +104,16 @@ class ServiceContainer:
         settings = self.settings
         if not (settings.admin_email and settings.admin_password):
             return
-        created = self.auth.ensure_administrator(
-            name=settings.admin_name, email=settings.admin_email, password=settings.admin_password
-        )
+        try:
+            created = self.auth.ensure_administrator(
+                name=settings.admin_name,
+                email=settings.admin_email,
+                password=settings.admin_password,
+            )
+        except ValidationError as exc:
+            # A configuration mistake, so the operator needs to see it in the server log.
+            raise ConfigurationError(
+                f"The FOODBRIDGE_ADMIN_* settings are not valid: {exc.message}"
+            ) from None
         if created is not None:
             logger.info("Created the configured administrator account %s.", created.email)

@@ -145,7 +145,8 @@ def cmd_stats(_: argparse.Namespace) -> int:
 def cmd_check(_: argparse.Namespace) -> int:
     container = _container()
     settings = container.settings
-    print(f"Environment:   {settings.environment}{' (Vercel)' if settings.on_vercel else ''}")
+    platform = f" ({settings.platform})" if settings.platform else ""
+    print(f"Environment:   {settings.environment}{platform}")
     print(f"Storage:       {container.storage.describe()}")
     print(f"Demo mode:     {'on' if settings.demo_mode else 'off'}")
     print(f"Secure cookie: {'yes' if settings.cookie_secure else 'no (local HTTP)'}")

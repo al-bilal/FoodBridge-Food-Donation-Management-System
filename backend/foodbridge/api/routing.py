@@ -2,8 +2,9 @@
 
 FastAPI lets a router choose the class used for its routes. Overriding
 ``get_route_handler`` (and calling ``super()``) wraps each endpoint, so headers are
-added without app-wide middleware. Keeping the app free of middleware lets a host
-such as Vercel serve the built frontend straight from its CDN.
+added without app-wide middleware. That matters on Vercel, where the app has no
+middleware so the CDN can serve the built frontend. Site-wide headers for other
+hosts are in ``foodbridge.api.security_headers``.
 """
 
 from __future__ import annotations
