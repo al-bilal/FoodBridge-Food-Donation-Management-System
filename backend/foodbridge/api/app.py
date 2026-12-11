@@ -9,6 +9,7 @@ from fastapi import APIRouter, FastAPI
 from foodbridge import __version__
 from foodbridge.api.errors import install_error_handlers
 from foodbridge.api.routes import admin, auth, charity, dashboard, donor, public
+from foodbridge.api.security_headers import SecurityHeadersMiddleware
 from foodbridge.config import Settings
 from foodbridge.container import ServiceContainer
 from foodbridge.domain.exceptions import NotFoundError
@@ -52,6 +53,8 @@ def create_app(
     )
     app.state.container = container
     install_error_handlers(app)
+    if not container.settings.on_vercel:  # on Vercel the CDN adds them
+        app.add_middleware(SecurityHeadersMiddleware, https_only=container.settings.is_production)
     for module in (public, auth, dashboard, donor, charity, admin):
         app.include_router(module.router)
     app.include_router(_unknown)

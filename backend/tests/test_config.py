@@ -80,6 +80,20 @@ class TestRefusals:
             "postgres",
         )
 
+    @pytest.mark.parametrize("storage", ["json", "memory"])
+    def test_render_refuses_temporary_storage(self, storage: str) -> None:
+        with pytest.raises(ConfigurationError, match=r"Render.*PostgreSQL"):
+            settings_from(RENDER="true", FOODBRIDGE_SECRET_KEY=SECRET, FOODBRIDGE_STORAGE=storage)
+
+    def test_render_is_production_without_being_told(self) -> None:
+        settings = settings_from(
+            RENDER="true", FOODBRIDGE_SECRET_KEY=SECRET, DATABASE_URL="postgresql://h/db"
+        )
+        assert settings.platform == "Render"
+        assert settings.environment == "production"
+        assert settings.demo_mode is False
+        assert settings.cookie_secure is True
+
     def test_postgres_needs_a_url(self) -> None:
         with pytest.raises(ConfigurationError, match="DATABASE_URL"):
             settings_from(FOODBRIDGE_SECRET_KEY=SECRET, FOODBRIDGE_STORAGE="postgres")

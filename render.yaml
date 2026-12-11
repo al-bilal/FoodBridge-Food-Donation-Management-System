@@ -1,0 +1,47 @@
+# Render Blueprint. Setup steps: docs/SETUP_GUIDE.md, "Deploying to Render".
+# Both resources use the free plan. A free database expires 30 days after it is
+# created, so read that section before relying on it. Never put secrets here.
+
+services:
+  - type: web
+    name: foodbridge
+    runtime: python
+    plan: free
+    region: singapore # cannot be changed after creation; keep equal to the database
+    branch: main
+    buildCommand: pip install -e . && npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    # One worker, because the sign-in throttle is kept in memory.
+    startCommand: uvicorn foodbridge.asgi:app --app-dir backend --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # deploy by hand from the dashboard
+    envVars:
+      - key: FOODBRIDGE_ENV
+        value: production
+      - key: FOODBRIDGE_DEMO_MODE
+        value: "false"
+      - key: FOODBRIDGE_TIMEZONE
+        value: Asia/Karachi # decides when food expires
+      - key: NODE_VERSION
+        value: "24.18.1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: foodbridge-db
+          property: connectionString
+      - key: FOODBRIDGE_SECRET_KEY
+        generateValue: true
+      - key: FOODBRIDGE_ADMIN_NAME
+        value: FoodBridge Administrator
+      # Typed into the dashboard when the Blueprint is first created.
+      - key: FOODBRIDGE_ADMIN_EMAIL
+        sync: false
+      - key: FOODBRIDGE_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: foodbridge-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16" # the version the storage tests run against
+    databaseName: foodbridge
+    user: foodbridge
+    ipAllowList: [] # reachable only from services inside Render

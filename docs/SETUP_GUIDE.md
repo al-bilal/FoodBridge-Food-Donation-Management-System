@@ -58,8 +58,8 @@ one of two ways:
 1. **Command line** (you are asked for the password):
    `python -m foodbridge create-admin --name "Your Name" --email you@example.com`
 2. **Environment variables** (for hosting): set `FOODBRIDGE_ADMIN_EMAIL` and
-   `FOODBRIDGE_ADMIN_PASSWORD`. The account is created at start-up if no
-   administrator exists. Remove the password variable afterwards.
+   `FOODBRIDGE_ADMIN_PASSWORD`. The account is created at start-up if that
+   email is not registered yet. Remove both variables afterwards.
 
 ## Configuration
 
@@ -67,7 +67,7 @@ Copy `.env.example` to `.env`. Every setting is optional locally.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `FOODBRIDGE_ENV` | `development` (`production` on Vercel) | `development`, `production` or `test` |
+| `FOODBRIDGE_ENV` | `development` (`production` on Render and Vercel) | `development`, `production` or `test` |
 | `FOODBRIDGE_DEMO_MODE` | on, except in production | Demo data, demo sign-in buttons and reset |
 | `FOODBRIDGE_STORAGE` | `postgres` if a database URL is set, else `json` | `json`, `postgres` or `memory` |
 | `FOODBRIDGE_DATA_FILE` | `backend/data/foodbridge.json` | JSON storage location |
@@ -86,9 +86,73 @@ Generate a signing key:
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-## Deploying to Vercel
+## Deploying to Render
 
-Nothing has been deployed. These are the steps for when you decide to.
+Render is the chosen host. `render.yaml` describes one web service, which serves
+both the API and the built web app, and one PostgreSQL database.
+
+**Free plan limits** (checked December 2026; confirm on render.com before you rely
+on them)
+
+- The database **expires 30 days after creation**. After a 14-day grace period it
+  and its data are deleted. It has 1 GB of storage and no backups, and a workspace
+  can have only one.
+- The web service sleeps after 15 minutes without traffic; the next visit takes
+  about a minute. It has 0.1 CPU, so signing in is noticeably slow.
+- There is no shell, so the administrator is created from environment variables.
+
+**Steps**
+
+1. Make sure `render.yaml` is on the `main` branch on GitHub.
+2. In the Render Dashboard choose *New → Blueprint* and connect the repository.
+3. Check that both resources show the **Free** plan.
+4. Enter `FOODBRIDGE_ADMIN_EMAIL` and `FOODBRIDGE_ADMIN_PASSWORD` when asked. The
+   password needs 8 or more characters with a letter and a number.
+5. Apply the Blueprint. This creates the database and starts the first deploy.
+6. In the Blueprint's settings turn **Auto Sync** off, so later pushes do not
+   change the infrastructure by themselves.
+7. Check, on the `https://….onrender.com` address:
+   - `/api/health` shows `"environment":"production"`, `"storage":"postgres"` and
+     `"demo_mode":false`;
+   - reloading `/how-it-works` works;
+   - the administrator can sign in, and one request can be completed with a donor
+     and a charity account;
+   - the data is still there after *Manual Deploy → Restart service*.
+8. Delete **both** `FOODBRIDGE_ADMIN_EMAIL` and `FOODBRIDGE_ADMIN_PASSWORD` in
+   *Environment*. Removing only one stops the application from starting.
+
+Later releases: *Manual Deploy → Deploy latest commit*.
+
+**Environment variables**
+
+| Variable | Set by | Value |
+| --- | --- | --- |
+| `DATABASE_URL` | Render, from the database | internal connection string |
+| `FOODBRIDGE_SECRET_KEY` | Render, generated once | random 256-bit value |
+| `PORT`, `RENDER` | Render, automatically | not listed in `render.yaml` |
+| `FOODBRIDGE_ENV` | `render.yaml` | `production` |
+| `FOODBRIDGE_DEMO_MODE` | `render.yaml` | `false` |
+| `FOODBRIDGE_TIMEZONE` | `render.yaml` | `Asia/Karachi` |
+| `FOODBRIDGE_ADMIN_NAME` | `render.yaml` | `FoodBridge Administrator` |
+| `NODE_VERSION` | `render.yaml` | `24.18.1` (Python comes from `.python-version`) |
+| `FOODBRIDGE_ADMIN_EMAIL`, `_PASSWORD` | You | removed after the first sign-in |
+
+**Database setup and migrations**
+
+There is nothing to run by hand. The first health check creates the tables
+`fb_users`, `fb_donations`, `fb_requests` and `fb_meta` if they do not exist, and
+the administrator account. Local JSON data is not copied to the server.
+
+There is no migration tool. `fb_meta` and `SCHEMA_VERSION` record schema version
+1; records are JSON documents. A change that alters their shape needs a migration
+script and a new version number, written and tested against a copy first.
+
+To keep data beyond the free database's lifetime, move to a paid database before
+it expires. That costs money.
+
+## Deploying to Vercel (alternative)
+
+Not the chosen host; the configuration is kept in case that changes.
 
 **What is already configured**
 
@@ -117,7 +181,8 @@ Nothing has been deployed. These are the steps for when you decide to.
    - `/api/health` answers;
    - the pages load, and reloading `/how-it-works` works;
    - you can sign in and complete one request.
-6. Promote to production. Then remove `FOODBRIDGE_ADMIN_PASSWORD`.
+6. Promote to production. Then remove both `FOODBRIDGE_ADMIN_EMAIL` and
+   `FOODBRIDGE_ADMIN_PASSWORD`.
 
 The configuration has been checked against Vercel's documentation but not run on
 Vercel, so treat the preview in step 5 as the real test. The application refuses

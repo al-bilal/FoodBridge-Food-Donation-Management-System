@@ -76,7 +76,7 @@ cannot both reserve the last portions.
 | `PostgresStorage` | Production | Transactions and an advisory lock; creates its tables |
 | `MemoryStorage` | Tests | Nothing is kept |
 
-Hosting on Vercel **requires** PostgreSQL: its filesystem is temporary, and the
+Hosting on Render or Vercel **requires** PostgreSQL: its filesystem is temporary, and the
 application refuses to start with JSON storage there rather than lose data
 silently.
 

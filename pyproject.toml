@@ -9,7 +9,7 @@ description = "FoodBridge – Food Donation Management System (Object-Oriented P
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115,<1.0",
+    "fastapi>=0.139.1,<1.0",
     "uvicorn>=0.30",
     "pyjwt>=2.9,<3",
     "psycopg[binary]>=3.2,<4",

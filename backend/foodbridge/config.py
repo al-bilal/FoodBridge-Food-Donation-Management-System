@@ -76,6 +76,7 @@ class Settings:
     password_iterations: int = 600_000
     frontend_dist: Path = DEFAULT_FRONTEND_DIST
     on_vercel: bool = False
+    on_render: bool = False
 
     # ------------------------------------------------------------- creation --
 
@@ -91,9 +92,9 @@ class Settings:
         get = env.get
 
         on_vercel = bool(get("VERCEL") or get("VERCEL_ENV"))
-        environment = (
-            get("FOODBRIDGE_ENV") or ("production" if on_vercel else "development")
-        ).lower()
+        on_render = bool(get("RENDER"))
+        hosted = on_vercel or on_render
+        environment = (get("FOODBRIDGE_ENV") or ("production" if hosted else "development")).lower()
         if environment not in cls.ENVIRONMENTS:
             raise ConfigurationError(
                 f"FOODBRIDGE_ENV must be one of {', '.join(cls.ENVIRONMENTS)} "
@@ -130,6 +131,7 @@ class Settings:
             ),
             frontend_dist=Path(get("FOODBRIDGE_FRONTEND_DIST") or DEFAULT_FRONTEND_DIST),
             on_vercel=on_vercel,
+            on_render=on_render,
         )
         if not settings.secret_key and not production:
             settings = replace(settings, secret_key=cls._development_secret())
@@ -173,10 +175,10 @@ class Settings:
             )
         if self.storage_backend == "postgres" and not self.database_url:
             raise ConfigurationError("FOODBRIDGE_STORAGE=postgres requires DATABASE_URL.")
-        if self.on_vercel and self.storage_backend != "postgres":
+        if self.platform and self.storage_backend != "postgres":
             raise ConfigurationError(
-                "Vercel's filesystem is temporary, so JSON storage would lose data between "
-                "requests. Connect a PostgreSQL database and set DATABASE_URL."
+                f"{self.platform}'s filesystem is temporary, so file or memory storage would "
+                "lose data. Connect a PostgreSQL database and set DATABASE_URL."
             )
         if len(self.secret_key) < 32:
             raise ConfigurationError(
@@ -190,6 +192,13 @@ class Settings:
         self.timezone  # noqa: B018 - raises ConfigurationError for an unknown timezone
 
     # ------------------------------------------------------------ properties --
+
+    @property
+    def platform(self) -> str:
+        """The hosting platform that was detected, or an empty string."""
+        if self.on_vercel:
+            return "Vercel"
+        return "Render" if self.on_render else ""
 
     @property
     def is_production(self) -> bool:
